@@ -1,0 +1,99 @@
+/* src/App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+html {
+  font-size: 18px;   /* default is 16px → make everything ~12% bigger */
+}
+
+body {
+  transform-origin: top left;
+}
+
+:root {
+  --primary: #2563eb;
+  --secondary: #3b82f6;
+  --accent: #f97316;
+  --light: #f8fafc;
+  --dark: #1e293b;
+  --gray: #64748b;
+  --success: #10b981;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin: 60px 0 40px;
+  font-size: 2.2rem;
+  color: var(--dark);
+  position: relative;
+}
+
+.section-title:after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+}
+/* Add to src/App.css */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure sections have proper spacing */
+.App > div {
+  padding-top: 20px; /* Add padding to account for fixed header */
+}
+
+/* Offset for fixed header */
+.App > div:not(:first-child) {
+  scroll-margin-top: 80px;
+}
