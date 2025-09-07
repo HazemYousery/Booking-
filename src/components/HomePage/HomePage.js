@@ -10,6 +10,7 @@ import BookingSteps from '../BookingSteps/BookingSteps';
 import Footer from '../Footer/Footer';
 import DealDetailsModal from '../Deals/DealDetailsModal';
 import './HomePage.css'
+
 const HomePage = () => {
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState('home'); 
@@ -76,12 +77,9 @@ const HomePage = () => {
         return (
           <>
             <div ref={homeRef}><Hero /></div>
-                  <div ref={destinationsRef}>
-        <FeaturedDestinations onBookNow={handleBookNow} />
-      </div>
-            {/* <div ref={destinationsRef}>
+            <div ref={destinationsRef}>
               <FeaturedDestinations onBookNow={handleBookNow} />
-            </div> */}
+            </div>
             <div ref={attractionsRef}><TouristAttractions onDealClick={handleOpenModal} /></div>
             <div ref={dealsRef}>
               <BookingSteps 
@@ -107,6 +105,29 @@ const HomePage = () => {
               </section>
             </div>
             <Footer />
+            
+            {/* Fixed Saved Items Button that works on all screens
+            <div className="saved-items-container">
+              <div className="saved-items-badge">
+                <span className="saved-count">{savedDeals.length}</span>
+                <button 
+                  onClick={() => navigateTo('saved-deals')}
+                  className="saved-items-button"
+                  aria-label="View saved deals"
+                >
+                  <span className="button-icon">💼</span>
+                  <span className="button-text">Saved Deals</span>
+                </button>
+              </div>
+              <button 
+                onClick={() => navigateTo('bookings')}
+                className="saved-items-button"
+                aria-label="View bookings"
+              >
+                <span className="button-icon">📋</span>
+                <span className="button-text">My Bookings</span>
+              </button>
+            </div> */}
           </>
         );
     }
@@ -123,6 +144,7 @@ const HomePage = () => {
         aboutRef={aboutRef}
         contactRef={contactRef}
         navigateTo={navigateTo}
+        savedDealsCount={savedDeals.length}
       />
       
       {renderPage()}
