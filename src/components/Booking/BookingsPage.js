@@ -1,4 +1,3 @@
-// src/components/Booking/BookingPage.js
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth/AuthContext';
@@ -9,7 +8,7 @@ const BookingsPage = () => {
   const { state } = useLocation();
   const navigate = useNavigate();
   const { currentUser } = useAuth();
-  const { addBooking, bookings } = useBookingContext();
+  const { addBooking, bookings, cancelBooking } = useBookingContext(); // Added cancelBooking
   const deal = state?.deal;
 
   // Form state
@@ -67,6 +66,14 @@ const BookingsPage = () => {
     }, 2000);
   };
 
+  // Handle cancel booking
+  const handleCancelBooking = (bookingId) => {
+    if (window.confirm('Are you sure you want to cancel this booking?')) {
+      cancelBooking(bookingId);
+      alert('Booking has been cancelled successfully.');
+    }
+  };
+
   // Navigation between steps
   const nextStep = () => setCurrentStep(prev => prev + 1);
   const prevStep = () => setCurrentStep(prev => prev - 1);
@@ -92,10 +99,18 @@ const BookingsPage = () => {
                 </div>
                 <div className="booking-details">
                   <h3>{booking.deal.title}</h3>
-                  <p><strong>Status:</strong> {booking.status}</p>
+                  <p><strong>Status:</strong> <span className={`status-${booking.status}`}>{booking.status}</span></p>
                   <p><strong>Booked on:</strong> {new Date(booking.bookingDate).toLocaleDateString()}</p>
                   <p><strong>Total:</strong> ${booking.totalPrice}</p>
                   <p><strong>Travelers:</strong> {booking.customerInfo.travelers}</p>
+                  {booking.status === 'confirmed' && (
+                    <button 
+                      onClick={() => handleCancelBooking(booking.id)}
+                      className="btn btn-cancel"
+                    >
+                      Cancel Booking
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -131,7 +146,6 @@ const BookingsPage = () => {
         </button>
         <h1>Complete Your Booking</h1>
       </div>
-
       <div className="booking-progress">
         <div className={`progress-step ${currentStep >= 1 ? 'active' : ''}`}>
           <span className="step-number">1</span>

@@ -2,6 +2,7 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBookingContext } from '../Booking/BookingContext';
+import { useAuth } from '../Auth/AuthContext';
 import Header from '../Header/Header';
 import Hero from '../Hero/Hero';
 import FeaturedDestinations from '../FeaturedDestinations/FeaturedDestinations';

@@ -1,4 +1,3 @@
-// src/components/Booking/BookingContext.js
 import React, { createContext, useContext, useReducer, useEffect } from "react";
 import { useAuth } from "../Auth/AuthContext"; // adjust path if needed
 
@@ -15,6 +14,16 @@ const bookingReducer = (state, action) => {
       return {
         ...state,
         savedDeals: state.savedDeals.filter((deal) => deal.id !== action.payload),
+      };
+    case "CANCEL_BOOKING":
+      return {
+        ...state,
+        // bookings: state.bookings.map(booking => 
+        //   booking.id === action.payload 
+        //     ? { ...booking, status: 'cancelled' } 
+        //     : booking
+            bookings: state.bookings.filter((booking)=>booking.id !== action.payload),
+        
       };
     case "CLEAR_ALL_DATA":
       return { bookings: [], savedDeals: [] };
@@ -65,6 +74,8 @@ export const BookingProvider = ({ children }) => {
   const removeSavedDeal = (dealId) =>
     dispatch({ type: "REMOVE_SAVED_DEAL", payload: dealId });
   const clearBookingData = () => dispatch({ type: "CLEAR_ALL_DATA" });
+  const cancelBooking = (bookingId) =>
+    dispatch({ type: "CANCEL_BOOKING", payload: bookingId });
 
   return (
     <BookingContext.Provider
@@ -75,6 +86,7 @@ export const BookingProvider = ({ children }) => {
         saveDealForLater,
         removeSavedDeal,
         clearBookingData,
+        cancelBooking, // Make sure to include this in the provider value
       }}
     >
       {children}
